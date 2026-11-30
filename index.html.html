@@ -1,0 +1,1054 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Amigo Secreto - Sorteo Festivo</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Playfair Display -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+    <!-- Canvas Confetti para la celebración -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        cream: {
+                            50: '#FDFBF7',
+                            100: '#F8F4EC',
+                            200: '#EFE6D5',
+                        },
+                        forest: {
+                            700: '#1B4332',
+                            800: '#143326',
+                            900: '#0D2219',
+                        },
+                        crimson: {
+                            600: '#B91C1C',
+                            700: '#991B1B',
+                            800: '#7F1D1D',
+                        },
+                        gold: {
+                            400: '#FBBF24',
+                            500: '#D97706',
+                            600: '#B45309',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Animaciones suaves personalizadas */
+        @keyframes fadeInScale {
+            0% {
+                opacity: 0;
+                transform: scale(0.95) translateY(8px);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+        .animate-card {
+            animation: fadeInScale 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        /* Patrón sutil de fondo festivo */
+        .bg-festive-pattern {
+            background-color: #FDFBF7;
+            background-image: radial-gradient(#D9770618 1px, transparent 1px), radial-gradient(#1B433214 1px, #FDFBF7 1px);
+            background-size: 32px 32px;
+            background-position: 0 0, 16px 16px;
+        }
+    </style>
+</head>
+<body class="bg-festive-pattern text-stone-800 min-h-screen flex flex-col justify-between antialiased selection:bg-crimson-600 selection:text-white">
+
+    <!-- Barra Superior -->
+    <header class="w-full max-w-2xl mx-auto pt-6 px-4 sm:px-6 flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+            <div class="w-10 h-10 rounded-xl bg-crimson-700 text-amber-200 flex items-center justify-center shadow-md shadow-crimson-700/20">
+                <!-- Icono SVG Regalo -->
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="20 12 20 22 4 22 4 12"></polyline>
+                    <rect x="2" y="7" width="20" height="5"></rect>
+                    <line x1="12" y1="22" x2="12" y2="7"></line>
+                    <path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"></path>
+                    <path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"></path>
+                </svg>
+            </div>
+            <div>
+                <h1 class="font-serif font-bold text-xl sm:text-2xl text-forest-800 leading-tight">Amigo Secreto</h1>
+                <p class="text-xs text-stone-500 font-medium">Intercambio de 10 participantes</p>
+            </div>
+        </div>
+
+        <!-- Botones de acción rápida del organizador -->
+        <div class="flex items-center gap-2">
+            <button onclick="downloadHtmlFile()" title="Descargar archivo HTML para subirlo gratis a internet" class="p-2.5 rounded-xl bg-amber-100 hover:bg-amber-200 border border-amber-300 text-forest-900 transition shadow-sm flex items-center gap-1.5 text-xs font-semibold">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-crimson-700" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                    <polyline points="7 10 12 15 17 10"></polyline>
+                    <line x1="12" y1="15" x2="12" y2="3"></line>
+                </svg>
+                <span class="hidden sm:inline">Descargar HTML</span>
+            </button>
+            <button onclick="openWhatsAppModal()" title="Enviar enlaces individuales por WhatsApp" class="p-2.5 rounded-xl bg-forest-700 hover:bg-forest-800 text-white transition shadow-sm flex items-center gap-1.5 text-xs font-semibold">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-amber-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+                </svg>
+                <span class="hidden sm:inline">Enviar por WhatsApp</span>
+            </button>
+            <button onclick="copyShareLink()" title="Copiar enlace compartido del sorteo" class="p-2.5 rounded-xl bg-white border border-stone-200/80 text-forest-700 hover:bg-cream-100 hover:border-gold-500/40 transition shadow-sm flex items-center gap-1.5 text-xs font-semibold">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-gold-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+                    <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+                </svg>
+                <span class="hidden sm:inline">Enlace grupal</span>
+            </button>
+            <button onclick="openEditModal()" title="Editar nombres de los participantes" class="p-2.5 rounded-xl bg-white border border-stone-200/80 text-stone-700 hover:bg-cream-100 hover:border-gold-500/40 transition shadow-sm flex items-center gap-1.5 text-xs font-semibold">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-crimson-700" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"></path>
+                </svg>
+                <span class="hidden sm:inline">Editar lista</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Aviso de alojamiento web cuando se ejecuta en vista previa local/sandbox -->
+    <div id="hosting-banner" class="hidden w-full max-w-2xl mx-auto mt-4 px-4 sm:px-6">
+        <div class="bg-amber-50 border border-amber-300 rounded-2xl p-4 shadow-sm flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+            <div class="text-xs text-amber-950 leading-relaxed">
+                <p class="font-bold text-amber-900 flex items-center gap-1.5">
+                    <span>⚠️ Estás en modo vista previa privada</span>
+                </p>
+                <p class="mt-1">
+                    Para que tus amigos puedan abrir el enlace desde WhatsApp, primero <strong>descarga el archivo HTML</strong> y súbelo gratis en segundos a <strong>app.netlify.com/drop</strong> o <strong>tiiny.host</strong>. Luego copia el enlace desde esa web real.
+                </p>
+            </div>
+            <button onclick="downloadHtmlFile()" class="shrink-0 px-4 py-2 rounded-xl bg-crimson-700 hover:bg-crimson-800 text-white text-xs font-bold shadow-sm transition">
+                Descargar .html
+            </button>
+        </div>
+    </div>
+
+    <!-- Contenedor Principal de Vistas -->
+    <main class="w-full max-w-2xl mx-auto px-4 sm:px-6 my-6 flex-grow flex flex-col justify-center">
+
+        <!-- VISTA 1: Selección de Participante ("¿Quién eres?") -->
+        <section id="view-select" class="bg-white rounded-3xl shadow-xl shadow-stone-900/5 border border-cream-200 p-6 sm:p-8 animate-card">
+            <div class="text-center mb-6">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-cream-100 text-forest-700 text-xs font-semibold tracking-wide uppercase mb-3 border border-cream-200">
+                    <span class="w-2 h-2 rounded-full bg-crimson-600 animate-pulse"></span>
+                    Paso 1 de 3
+                </span>
+                <h2 class="font-serif text-2xl sm:text-3xl font-bold text-forest-800">¿Quién eres?</h2>
+                <p class="text-stone-500 text-sm sm:text-base mt-1.5">Selecciona tu nombre en la lista para descubrir a quién te toca regalar.</p>
+            </div>
+
+            <!-- Cuadrícula de 10 Participantes -->
+            <div id="participants-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <!-- Generado dinámicamente por JS -->
+            </div>
+
+            <!-- Pie de tarjeta: Progreso y Reinicio -->
+            <div class="mt-7 pt-5 border-t border-stone-100 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-stone-500">
+                <div class="flex items-center gap-2">
+                    <span id="progress-badge" class="font-semibold text-forest-700 bg-forest-700/10 px-2.5 py-1 rounded-lg">0 de 10 consultados</span>
+                    <span id="sync-status" class="inline-flex items-center gap-1 text-emerald-700 font-medium">
+                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                        Sincronizado en vivo
+                    </span>
+                </div>
+                <button onclick="openResetModal()" class="text-crimson-700 hover:text-crimson-800 font-semibold hover:underline flex items-center gap-1 py-1 px-2 rounded-lg transition">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
+                        <path d="M3 3v5h5"></path>
+                    </svg>
+                    Reiniciar sorteo
+                </button>
+            </div>
+        </section>
+
+        <!-- VISTA 2: Confirmación de Privacidad -->
+        <section id="view-confirm" class="hidden bg-white rounded-3xl shadow-xl shadow-stone-900/5 border border-cream-200 p-6 sm:p-10 text-center animate-card">
+            <div class="w-16 h-16 mx-auto mb-5 rounded-2xl bg-amber-50 border border-amber-200 text-gold-600 flex items-center justify-center shadow-inner">
+                <!-- Icono Ojo / Privacidad -->
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                </svg>
+            </div>
+
+            <span class="inline-block px-3 py-1 rounded-full bg-cream-100 text-forest-700 text-xs font-semibold tracking-wide uppercase mb-2">
+                Verificación de identidad
+            </span>
+            <h2 class="font-serif text-2xl sm:text-3xl font-bold text-forest-800">
+                ¿Eres <span id="confirm-name" class="text-crimson-700 underline decoration-gold-400 decoration-2 underline-offset-4">Nombre</span>?
+            </h2>
+            <p class="text-stone-600 text-sm sm:text-base max-w-md mx-auto mt-3 leading-relaxed">
+                Asegúrate de que <strong>nadie más esté mirando la pantalla</strong> antes de abrir tu sobre secreto.
+            </p>
+
+            <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3">
+                <button onclick="goBackToSelect()" class="w-full sm:w-auto px-6 py-3.5 rounded-xl border border-stone-200 text-stone-600 font-semibold hover:bg-stone-50 transition text-sm">
+                    No, volver atrás
+                </button>
+                <button onclick="revealSecretFriend()" class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-crimson-700 hover:bg-crimson-800 text-white font-semibold shadow-lg shadow-crimson-700/25 transition transform active:scale-95 flex items-center justify-center gap-2 text-sm">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-amber-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                        <path d="M7 11V7a5 5 0 0 1 9.9-1"></path>
+                    </svg>
+                    Sí, ver mi Amigo Secreto
+                </button>
+            </div>
+        </section>
+
+        <!-- VISTA 3: Revelación del Amigo Secreto -->
+        <section id="view-reveal" class="hidden bg-forest-800 text-cream-50 rounded-3xl shadow-2xl border-2 border-gold-500/40 p-6 sm:p-10 text-center relative overflow-hidden animate-card">
+            <!-- Decoración de esquinas -->
+            <div class="absolute -top-12 -right-12 w-36 h-36 bg-gold-500/10 rounded-full blur-2xl pointer-events-none"></div>
+            <div class="absolute -bottom-12 -left-12 w-36 h-36 bg-crimson-600/20 rounded-full blur-2xl pointer-events-none"></div>
+
+            <p class="text-amber-300/90 text-xs sm:text-sm font-semibold uppercase tracking-widest mb-2">
+                Hola <span id="reveal-giver-name" class="text-white">Participante</span>, te toca regalar a:
+            </p>
+
+            <!-- Tarjeta del Sobre Revelado -->
+            <div class="my-6 py-8 px-4 rounded-2xl bg-cream-50 text-forest-900 shadow-inner border-2 border-gold-400 relative">
+                <div class="w-12 h-12 mx-auto mb-3 rounded-full bg-crimson-700 text-amber-200 flex items-center justify-center shadow-md">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                    </svg>
+                </div>
+                <div id="reveal-receiver-name" class="font-serif text-3xl sm:text-5xl font-bold text-crimson-700 tracking-tight break-words">
+                    ¡Nombre!
+                </div>
+                <p class="text-xs text-stone-500 mt-3 font-medium">¡Guarda bien el secreto hasta el día del intercambio!</p>
+            </div>
+
+            <button onclick="hideAndFinish()" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-gold-500 hover:bg-gold-600 text-forest-950 font-bold shadow-lg shadow-black/20 transition transform active:scale-95 flex items-center justify-center gap-2 mx-auto text-sm sm:text-base">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path>
+                    <line x1="1" y1="1" x2="23" y2="23"></line>
+                </svg>
+                Listo, ocultar y pasar al siguiente
+            </button>
+        </section>
+
+        <!-- VISTA 4: Acceso Directo Individual (Enlace Privado por WhatsApp) -->
+        <section id="view-personal-link" class="hidden bg-forest-800 text-cream-50 rounded-3xl shadow-2xl border-2 border-gold-500/40 p-6 sm:p-10 text-center relative overflow-hidden animate-card">
+            <div class="absolute -top-12 -right-12 w-36 h-36 bg-gold-500/10 rounded-full blur-2xl pointer-events-none"></div>
+            <div class="absolute -bottom-12 -left-12 w-36 h-36 bg-crimson-600/20 rounded-full blur-2xl pointer-events-none"></div>
+
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-forest-900/80 border border-gold-500/30 text-amber-200 text-xs font-semibold tracking-wide uppercase mb-3">
+                Enlace privado de Amigo Secreto
+            </span>
+
+            <p class="text-amber-300/90 text-xs sm:text-sm font-semibold uppercase tracking-widest mb-2">
+                Hola <span id="personal-giver-name" class="text-white">Participante</span>, tu amigo secreto es:
+            </p>
+
+            <!-- Sobre Individual Protegido -->
+            <div class="my-6 py-8 px-4 rounded-2xl bg-cream-50 text-forest-900 shadow-inner border-2 border-gold-400 relative">
+                <div id="personal-secret-content">
+                    <div class="w-12 h-12 mx-auto mb-3 rounded-full bg-crimson-700 text-amber-200 flex items-center justify-center shadow-md">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                        </svg>
+                    </div>
+                    <div id="personal-receiver-name" class="font-serif text-3xl sm:text-5xl font-bold text-crimson-700 tracking-tight break-words">
+                        ¡Nombre!
+                    </div>
+                    <p class="text-xs text-stone-500 mt-3 font-medium">Este enlace muestra únicamente tu asignación personal.</p>
+                </div>
+
+                <!-- Estado oculto temporalmente -->
+                <div id="personal-hidden-content" class="hidden py-4">
+                    <div class="w-12 h-12 mx-auto mb-3 rounded-full bg-stone-200 text-stone-600 flex items-center justify-center">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                        </svg>
+                    </div>
+                    <p class="font-serif text-xl font-bold text-forest-800">Asignación oculta</p>
+                    <p class="text-xs text-stone-500 mt-1">Pulsa en "Mostrar de nuevo" cuando estés a solas.</p>
+                </div>
+            </div>
+
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+                <button id="btn-toggle-personal" onclick="togglePersonalVisibility()" class="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-gold-500 hover:bg-gold-600 text-forest-950 font-bold shadow-lg shadow-black/20 transition transform active:scale-95 text-sm">
+                    Ocultar asignación
+                </button>
+                <button onclick="exitPersonalMode()" class="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-forest-900/80 hover:bg-forest-900 border border-cream-50/20 text-cream-100 font-semibold transition text-sm">
+                    Ir al sorteo general
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Pie de página -->
+    <footer class="w-full max-w-2xl mx-auto pb-6 px-4 text-center text-xs text-stone-400">
+        <p>Sorteo garantizado sin repeticiones ni auto-asignaciones. Cada persona que ingrese desde el enlace del grupo quedará registrada automáticamente para todos.</p>
+    </footer>
+
+    <!-- MODAL 1: Editar Participantes -->
+    <div id="modal-edit" class="fixed inset-0 z-40 hidden bg-stone-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-cream-200 animate-card max-h-[90vh] flex flex-col">
+            <div class="flex items-center justify-between pb-3 border-b border-stone-100">
+                <div>
+                    <h3 class="font-serif text-xl font-bold text-forest-800">Editar Participantes</h3>
+                    <p class="text-xs text-stone-500">Modifica los 10 nombres. Al guardar se generará un nuevo sorteo.</p>
+                </div>
+                <button onclick="closeEditModal()" class="p-2 rounded-lg text-stone-400 hover:text-stone-600 hover:bg-stone-100">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                </button>
+            </div>
+
+            <!-- Error en formulario -->
+            <div id="edit-error" class="hidden mt-3 p-2.5 rounded-xl bg-red-50 border border-red-200 text-crimson-700 text-xs font-medium">
+                Todos los nombres deben estar completos y no pueden repetirse.
+            </div>
+
+            <!-- Lista de 10 Inputs -->
+            <div id="edit-inputs-container" class="my-4 space-y-2.5 overflow-y-auto pr-1 flex-grow">
+                <!-- Generado por JS -->
+            </div>
+
+            <div class="pt-3 border-t border-stone-100 flex items-center justify-between gap-2">
+                <button type="button" onclick="fillRandomNames()" class="text-xs font-semibold text-forest-700 hover:underline px-2 py-2">
+                    Nombres aleatorios
+                </button>
+                <div class="flex items-center gap-2">
+                    <button type="button" onclick="closeEditModal()" class="px-4 py-2.5 rounded-xl border border-stone-200 text-stone-600 text-xs font-semibold hover:bg-stone-50">
+                        Cancelar
+                    </button>
+                    <button type="button" onclick="saveParticipants()" class="px-5 py-2.5 rounded-xl bg-forest-700 hover:bg-forest-800 text-white text-xs font-semibold shadow-md">
+                        Guardar y Sortear
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 2: Confirmar Reinicio de Sorteo -->
+    <div id="modal-reset" class="fixed inset-0 z-40 hidden bg-stone-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl border border-cream-200 text-center animate-card">
+            <div class="w-12 h-12 mx-auto mb-3 rounded-full bg-red-50 text-crimson-700 flex items-center justify-center">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+                    <line x1="12" y1="9" x2="12" y2="13"></line>
+                    <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                </svg>
+            </div>
+            <h3 class="font-serif text-xl font-bold text-forest-800">¿Reiniciar el sorteo?</h3>
+            <p class="text-stone-500 text-xs sm:text-sm mt-2 leading-relaxed">
+                Se crearán nuevas parejas aleatorias para los 10 participantes y se borrará el registro de quienes ya miraron su resultado.
+            </p>
+            <div class="mt-6 flex items-center justify-center gap-2.5">
+                <button onclick="closeResetModal()" class="flex-1 py-2.5 px-4 rounded-xl border border-stone-200 text-stone-600 text-xs font-semibold hover:bg-stone-50">
+                    Cancelar
+                </button>
+                <button onclick="confirmResetDraw()" class="flex-1 py-2.5 px-4 rounded-xl bg-crimson-700 hover:bg-crimson-800 text-white text-xs font-semibold shadow-md">
+                    Sí, nuevo sorteo
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 3: Enviar Enlaces Individuales por WhatsApp -->
+    <div id="modal-whatsapp" class="fixed inset-0 z-40 hidden bg-stone-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-xl w-full p-6 shadow-2xl border border-cream-200 animate-card max-h-[90vh] flex flex-col">
+            <div class="flex items-center justify-between pb-3 border-b border-stone-100">
+                <div>
+                    <h3 class="font-serif text-xl font-bold text-forest-800">Enviar por WhatsApp</h3>
+                    <p class="text-xs text-stone-500">Cada enlace abre directamente y solo la asignación de esa persona.</p>
+                </div>
+                <button onclick="closeWhatsAppModal()" class="p-2 rounded-lg text-stone-400 hover:text-stone-600 hover:bg-stone-100">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                </button>
+            </div>
+
+            <div id="whatsapp-links-list" class="my-4 space-y-2.5 overflow-y-auto pr-1 flex-grow">
+                <!-- Generado dinámicamente por JS -->
+            </div>
+
+            <div class="pt-3 border-t border-stone-100 flex items-center justify-between gap-2">
+                <span class="text-[11px] text-stone-400">Enlace ofuscado en Base64URL</span>
+                <button type="button" onclick="closeWhatsAppModal()" class="px-5 py-2.5 rounded-xl bg-forest-700 hover:bg-forest-800 text-white text-xs font-semibold shadow-md">
+                    Cerrar
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, doc, getDoc, setDoc, updateDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        /**
+         * ESTADO GLOBAL Y CONFIGURACIÓN
+         */
+        const DEFAULT_NAMES = [
+            'Sofía', 'Mateo', 'Valentina', 'Lucas', 'Camila',
+            'Sebastián', 'Martina', 'Nicolás', 'Lucía', 'Diego'
+        ];
+
+        const EXTRA_RANDOM_NAMES = [
+            'Isabella', 'Santiago', 'Emilia', 'Benjamín', 'Antonella',
+            'Joaquín', 'Catalina', 'Tomás', 'Renata', 'Gabriel',
+            'Victoria', 'Alejandro', 'Mariana', 'Daniel', 'Paula'
+        ];
+
+        let appState = {
+            participants: [...DEFAULT_NAMES],
+            assignments: {},
+            viewed: []
+        };
+
+        let selectedUser = null;
+        let personalAssignment = null;
+        let db = null;
+        let auth = null;
+        let currentUser = null;
+        let roomId = null;
+        let unsubscribeRoom = null;
+
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+
+        /**
+         * ALGORITMO MATEMÁTICO DE SORTEO (DERANGEMENT / CICLO ÚNICO ALEATORIO)
+         */
+        function generateDerangement(names) {
+            const shuffled = [...names];
+            for (let i = shuffled.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+            }
+
+            const map = {};
+            for (let i = 0; i < shuffled.length; i++) {
+                const giver = shuffled[i];
+                const receiver = shuffled[(i + 1) % shuffled.length];
+                map[giver] = receiver;
+            }
+            return map;
+        }
+
+        /**
+         * UTILIDADES DE URL Y SALA COMPARTIDA
+         */
+        function getRoomIdFromUrl() {
+            const hash = window.location.hash.replace(/^#/, '').trim();
+            const match = hash.match(/(?:^|&)sala=([a-zA-Z0-9_-]+)/);
+            if (match) return match[1];
+            const searchParams = new URLSearchParams(window.location.search);
+            return searchParams.get('sala');
+        }
+
+        function createRandomRoomId() {
+            return 'sorteo-' + Math.random().toString(36).substring(2, 10);
+        }
+
+        function getRoomDocRef(id) {
+            return doc(db, 'artifacts', appId, 'public', 'data', 'amigo_secreto_salas', id);
+        }
+
+        function getCleanBaseUrl() {
+            const href = window.location.href;
+            const hashIndex = href.indexOf('#');
+            const withoutHash = hashIndex >= 0 ? href.slice(0, hashIndex) : href;
+            if (isPreviewSandbox()) {
+                return '';
+            }
+            return withoutHash;
+        }
+
+        function isPreviewSandbox() {
+            const href = window.location.href;
+            return (
+                href.startsWith('about:') ||
+                href.startsWith('blob:') ||
+                href.startsWith('data:') ||
+                href.startsWith('file:') ||
+                window.location.hostname === 'localhost' ||
+                window.location.hostname === '127.0.0.1' ||
+                window.location.hostname.includes('googleusercontent.com') ||
+                window.location.hostname.includes('webcontainer')
+            );
+        }
+
+        function downloadHtmlFile() {
+            const htmlContent = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+            const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'amigo-secreto.html';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            showToast('Archivo amigo-secreto.html descargado');
+        }
+
+        /**
+         * CODIFICACIÓN Y DECODIFICACIÓN BASE64URL PARA ENLACES INDIVIDUALES
+         */
+        function encodeIndividualToken(giver, receiver) {
+            try {
+                const salt = Math.random().toString(36).slice(2, 7);
+                const payload = JSON.stringify({ g: giver, r: receiver, n: salt });
+                const utf8Bytes = new TextEncoder().encode(payload);
+                let binary = '';
+                utf8Bytes.forEach((b, idx) => {
+                    const obfuscated = b ^ (0x5A + (idx % 17));
+                    binary += String.fromCharCode(obfuscated);
+                });
+                return btoa(binary).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+            } catch (e) {
+                return '';
+            }
+        }
+
+        function decodeIndividualToken(tokenStr) {
+            try {
+                if (!tokenStr) return null;
+                const clean = decodeURIComponent(tokenStr.replace(/^#/, '').trim());
+                const match = clean.match(/(?:^|&)p=([A-Za-z0-9\-_]+)/);
+                if (!match) return null;
+
+                const rawToken = match[1].replace(/-/g, '+').replace(/_/g, '/');
+                const padded = rawToken + '='.repeat((4 - (rawToken.length % 4)) % 4);
+                const binary = atob(padded);
+                const bytes = new Uint8Array(binary.length);
+                for (let i = 0; i < binary.length; i++) {
+                    bytes[i] = binary.charCodeAt(i) ^ (0x5A + (i % 17));
+                }
+                const jsonStr = new TextDecoder().decode(bytes);
+                const data = JSON.parse(jsonStr);
+                if (data && typeof data.g === 'string' && typeof data.r === 'string' && data.g.trim() && data.r.trim()) {
+                    return { giver: data.g.trim(), receiver: data.r.trim() };
+                }
+                return null;
+            } catch (e) {
+                return null;
+            }
+        }
+
+        function buildIndividualUrl(giver, receiver) {
+            const token = encodeIndividualToken(giver, receiver);
+            const base = getCleanBaseUrl();
+            return base ? `${base}#p=${token}` : `#p=${token}`;
+        }
+
+        function buildWhatsAppUrl(giver, receiver) {
+            if (isPreviewSandbox()) {
+                return '#';
+            }
+            const personalUrl = buildIndividualUrl(giver, receiver);
+            const message = `🎁 ¡Hola ${giver}! Este es tu enlace privado de Amigo Secreto. Ábrelo para ver a quién te toca regalar:\n${personalUrl}`;
+            return `https://api.whatsapp.com/send?text=${encodeURIComponent(message)}`;
+        }
+
+        /**
+         * INICIALIZACIÓN CON SINCRONIZACIÓN EN LA NUBE
+         */
+        async function initApp() {
+            const banner = document.getElementById('hosting-banner');
+            if (banner && isPreviewSandbox()) {
+                banner.classList.remove('hidden');
+            }
+
+            const rawHash = window.location.hash;
+
+            // Verificar si es un enlace individual (#p=...)
+            const individualData = decodeIndividualToken(rawHash);
+            if (individualData) {
+                personalAssignment = individualData;
+                showPersonalView(individualData.giver, individualData.receiver);
+                return;
+            }
+
+            try {
+                if (typeof __firebase_config !== 'undefined') {
+                    const firebaseConfig = JSON.parse(__firebase_config);
+                    const app = initializeApp(firebaseConfig);
+                    db = getFirestore(app);
+                    auth = getAuth(app);
+
+                    if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                        const cred = await signInWithCustomToken(auth, __initial_auth_token);
+                        currentUser = cred.user;
+                    } else {
+                        const cred = await signInAnonymously(auth);
+                        currentUser = cred.user;
+                    }
+                }
+            } catch (err) {
+                console.error('Error iniciando sincronización:', err);
+            }
+
+            // Determinar o crear el ID de la sala compartida en la URL
+            let urlRoom = getRoomIdFromUrl();
+            if (!urlRoom) {
+                urlRoom = createRandomRoomId();
+                history.replaceState(null, '', `#sala=${urlRoom}`);
+            }
+            roomId = urlRoom;
+
+            if (db && currentUser) {
+                await connectToSharedRoom(roomId);
+            } else {
+                // Respaldo en memoria si no hay conexión
+                appState = {
+                    participants: [...DEFAULT_NAMES],
+                    assignments: generateDerangement(DEFAULT_NAMES),
+                    viewed: []
+                };
+                renderParticipantsGrid();
+            }
+        }
+
+        async function connectToSharedRoom(id) {
+            if (!db || !currentUser) return;
+            const roomRef = getRoomDocRef(id);
+
+            try {
+                const snap = await getDoc(roomRef);
+                if (!snap.exists()) {
+                    const initialData = {
+                        participants: [...DEFAULT_NAMES],
+                        assignments: generateDerangement(DEFAULT_NAMES),
+                        viewed: [],
+                        updatedAt: Date.now()
+                    };
+                    await setDoc(roomRef, initialData);
+                }
+            } catch (e) {
+                console.error('Error verificando sala:', e);
+            }
+
+            if (unsubscribeRoom) unsubscribeRoom();
+
+            unsubscribeRoom = onSnapshot(roomRef, (snapshot) => {
+                if (snapshot.exists()) {
+                    const data = snapshot.data();
+                    appState = {
+                        participants: Array.isArray(data.participants) ? data.participants : [...DEFAULT_NAMES],
+                        assignments: data.assignments || {},
+                        viewed: Array.isArray(data.viewed) ? data.viewed : []
+                    };
+                    renderParticipantsGrid();
+                }
+            }, (error) => {
+                console.error('Error escuchando cambios en la sala:', error);
+                const statusEl = document.getElementById('sync-status');
+                if (statusEl) {
+                    statusEl.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span> Modo sin conexión`;
+                    statusEl.className = 'inline-flex items-center gap-1 text-amber-700 font-medium';
+                }
+            });
+        }
+
+        async function persistRoomState(newData) {
+            appState = { ...appState, ...newData };
+            renderParticipantsGrid();
+
+            if (!db || !currentUser || !roomId) return;
+            try {
+                const roomRef = getRoomDocRef(roomId);
+                await setDoc(roomRef, {
+                    participants: appState.participants,
+                    assignments: appState.assignments,
+                    viewed: appState.viewed,
+                    updatedAt: Date.now()
+                });
+            } catch (e) {
+                console.error('Error guardando cambios compartidos:', e);
+                showToast('Error al sincronizar con el grupo');
+            }
+        }
+
+        /**
+         * RENDERIZADO DE LA INTERFAZ
+         */
+        function renderParticipantsGrid() {
+            const grid = document.getElementById('participants-grid');
+            grid.innerHTML = '';
+
+            appState.participants.forEach((name, idx) => {
+                const isViewed = appState.viewed.includes(name);
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.onclick = () => selectParticipant(name);
+
+                btn.className = `group relative flex items-center justify-between p-4 rounded-2xl border text-left transition-all duration-200 ${
+                    isViewed
+                        ? 'bg-cream-50/70 border-stone-200/80 text-stone-500 hover:border-gold-500/50 hover:bg-cream-100/60'
+                        : 'bg-white border-stone-200 text-forest-900 hover:border-crimson-600 hover:shadow-md hover:shadow-crimson-700/5 hover:-translate-y-0.5'
+                }`;
+
+                btn.innerHTML = `
+                    <div class="flex items-center gap-3 min-w-0">
+                        <span class="w-8 h-8 rounded-xl flex items-center justify-center text-xs font-bold shrink-0 transition-colors ${
+                            isViewed
+                                ? 'bg-stone-200/70 text-stone-500'
+                                : 'bg-forest-700/10 text-forest-800 group-hover:bg-crimson-700 group-hover:text-white'
+                        }">
+                            ${idx + 1}
+                        </span>
+                        <span class="font-semibold text-base truncate ${isViewed ? 'line-through decoration-stone-300' : ''}">
+                            ${escapeHtml(name)}
+                        </span>
+                    </div>
+                    <div class="shrink-0 ml-2">
+                        ${
+                            isViewed
+                                ? `<span class="inline-flex items-center gap-1 text-[11px] font-medium text-forest-700 bg-forest-700/10 px-2 py-0.5 rounded-full">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                                    Ya ingresó
+                                   </span>`
+                                : `<span class="text-stone-300 group-hover:text-crimson-600 transition-colors">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                                   </span>`
+                        }
+                    </div>
+                `;
+                grid.appendChild(btn);
+            });
+
+            const badge = document.getElementById('progress-badge');
+            badge.textContent = `${appState.viewed.length} de ${appState.participants.length} ingresaron`;
+        }
+
+        /**
+         * NAVEGACIÓN ENTRE PASOS
+         */
+        function switchView(viewId) {
+            ['view-select', 'view-confirm', 'view-reveal', 'view-personal-link'].forEach(id => {
+                const el = document.getElementById(id);
+                if (id === viewId) {
+                    el.classList.remove('hidden');
+                } else {
+                    el.classList.add('hidden');
+                }
+            });
+        }
+
+        function showPersonalView(giver, receiver) {
+            document.getElementById('personal-giver-name').textContent = giver;
+            document.getElementById('personal-receiver-name').textContent = receiver;
+            document.getElementById('personal-secret-content').classList.remove('hidden');
+            document.getElementById('personal-hidden-content').classList.add('hidden');
+            document.getElementById('btn-toggle-personal').textContent = 'Ocultar asignación';
+            switchView('view-personal-link');
+            triggerConfetti();
+        }
+
+        function togglePersonalVisibility() {
+            const secretEl = document.getElementById('personal-secret-content');
+            const hiddenEl = document.getElementById('personal-hidden-content');
+            const btn = document.getElementById('btn-toggle-personal');
+            const isHidden = !hiddenEl.classList.contains('hidden');
+
+            if (isHidden) {
+                secretEl.classList.remove('hidden');
+                hiddenEl.classList.add('hidden');
+                btn.textContent = 'Ocultar asignación';
+                triggerConfetti();
+            } else {
+                secretEl.classList.add('hidden');
+                hiddenEl.classList.remove('hidden');
+                btn.textContent = 'Mostrar de nuevo';
+            }
+        }
+
+        function exitPersonalMode() {
+            personalAssignment = null;
+            const newRoom = createRandomRoomId();
+            history.replaceState(null, '', `#sala=${newRoom}`);
+            initApp();
+            switchView('view-select');
+        }
+
+        function selectParticipant(name) {
+            selectedUser = name;
+            document.getElementById('confirm-name').textContent = name;
+            switchView('view-confirm');
+        }
+
+        function goBackToSelect() {
+            selectedUser = null;
+            switchView('view-select');
+        }
+
+        async function revealSecretFriend() {
+            if (!selectedUser) return;
+            const receiver = appState.assignments[selectedUser];
+
+            document.getElementById('reveal-giver-name').textContent = selectedUser;
+            document.getElementById('reveal-receiver-name').textContent = receiver;
+
+            // Guardar inmediatamente en la nube que esta persona ya ingresó
+            if (!appState.viewed.includes(selectedUser)) {
+                const updatedViewed = [...appState.viewed, selectedUser];
+                await persistRoomState({ viewed: updatedViewed });
+            }
+
+            switchView('view-reveal');
+            triggerConfetti();
+        }
+
+        function hideAndFinish() {
+            selectedUser = null;
+            renderParticipantsGrid();
+            switchView('view-select');
+        }
+
+        /**
+         * EFECTO FESTIVO DE CONFETI
+         */
+        function triggerConfetti() {
+            if (typeof confetti === 'function') {
+                confetti({
+                    particleCount: 75,
+                    spread: 70,
+                    origin: { y: 0.6 },
+                    colors: ['#B91C1C', '#1B4332', '#D97706', '#FBBF24', '#FDFBF7']
+                });
+            }
+        }
+
+        /**
+         * GESTIÓN DE MODALES (EDITAR PARTICIPANTES Y REINICIAR)
+         */
+        function openEditModal() {
+            const container = document.getElementById('edit-inputs-container');
+            container.innerHTML = '';
+            document.getElementById('edit-error').classList.add('hidden');
+
+            appState.participants.forEach((name, idx) => {
+                const row = document.createElement('div');
+                row.className = 'flex items-center gap-2.5';
+                row.innerHTML = `
+                    <span class="w-6 text-right text-xs font-bold text-stone-400">${idx + 1}.</span>
+                    <input type="text" value="${escapeHtml(name)}" maxlength="28" placeholder="Nombre participante ${idx + 1}"
+                        class="participant-input w-full px-3.5 py-2 rounded-xl border border-stone-200 text-sm font-medium text-stone-800 focus:outline-none focus:border-forest-700 focus:ring-2 focus:ring-forest-700/15 transition" />
+                `;
+                container.appendChild(row);
+            });
+
+            document.getElementById('modal-edit').classList.remove('hidden');
+        }
+
+        function closeEditModal() {
+            document.getElementById('modal-edit').classList.add('hidden');
+        }
+
+        function fillRandomNames() {
+            const pool = [...DEFAULT_NAMES, ...EXTRA_RANDOM_NAMES];
+            for (let i = pool.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [pool[i], pool[j]] = [pool[j], pool[i]];
+            }
+            const inputs = document.querySelectorAll('.participant-input');
+            inputs.forEach((input, idx) => {
+                input.value = pool[idx];
+            });
+            document.getElementById('edit-error').classList.add('hidden');
+        }
+
+        async function saveParticipants() {
+            const inputs = document.querySelectorAll('.participant-input');
+            const newNames = Array.from(inputs).map(inp => inp.value.trim());
+
+            const hasEmpty = newNames.some(n => n.length === 0);
+            const uniqueSet = new Set(newNames.map(n => n.toLowerCase()));
+
+            if (hasEmpty || uniqueSet.size !== 10) {
+                const errEl = document.getElementById('edit-error');
+                errEl.textContent = hasEmpty
+                    ? 'Por favor completa los 10 nombres antes de guardar.'
+                    : 'Hay nombres repetidos. Asegúrate de que los 10 participantes tengan nombres distintos.';
+                errEl.classList.remove('hidden');
+                return;
+            }
+
+            await persistRoomState({
+                participants: newNames,
+                assignments: generateDerangement(newNames),
+                viewed: []
+            });
+            closeEditModal();
+            hideAndFinish();
+            showToast('Lista actualizada y nuevo sorteo sincronizado');
+        }
+
+        function openResetModal() {
+            document.getElementById('modal-reset').classList.remove('hidden');
+        }
+
+        function closeResetModal() {
+            document.getElementById('modal-reset').classList.add('hidden');
+        }
+
+        async function confirmResetDraw() {
+            await persistRoomState({
+                assignments: generateDerangement(appState.participants),
+                viewed: []
+            });
+            closeResetModal();
+            hideAndFinish();
+            showToast('¡Nuevo sorteo generado para todo el grupo!');
+        }
+
+        /**
+         * MODAL DE ENVÍO INDIVIDUAL POR WHATSAPP
+         */
+        function openWhatsAppModal() {
+            const listEl = document.getElementById('whatsapp-links-list');
+            listEl.innerHTML = '';
+
+            appState.participants.forEach((giver, idx) => {
+                const receiver = appState.assignments[giver];
+                const personalUrl = buildIndividualUrl(giver, receiver);
+                const waUrl = buildWhatsAppUrl(giver, receiver);
+
+                const item = document.createElement('div');
+                item.className = 'p-3.5 rounded-2xl border border-stone-200 bg-cream-50/60 flex flex-col sm:flex-row sm:items-center justify-between gap-3';
+                item.innerHTML = `
+                    <div class="min-w-0">
+                        <div class="flex items-center gap-2">
+                            <span class="w-6 h-6 rounded-lg bg-forest-700/10 text-forest-800 text-xs font-bold flex items-center justify-center shrink-0">${idx + 1}</span>
+                            <span class="font-bold text-sm text-forest-900 truncate">${escapeHtml(giver)}</span>
+                        </div>
+                        <p class="text-[11px] text-stone-400 truncate mt-1 font-mono">${escapeHtml(personalUrl)}</p>
+                    </div>
+                    <div class="flex items-center gap-2 shrink-0">
+                        <button type="button" onclick="handleCopyIndividual('${escapeJsAttr(personalUrl)}', '${escapeJsAttr(giver)}')" class="px-3 py-2 rounded-xl border border-stone-200 bg-white hover:bg-stone-50 text-stone-700 text-xs font-semibold transition">
+                            Copiar enlace
+                        </button>
+                        <a href="${waUrl}" ${isPreviewSandbox() ? 'onclick="event.preventDefault(); showToast(\'Primero descarga el HTML y súbelo a Netlify Drop o Tiiny.host\');"' : 'target="_blank" rel="noopener noreferrer"'} class="px-3.5 py-2 rounded-xl bg-forest-700 hover:bg-forest-800 text-white text-xs font-semibold shadow-sm transition inline-flex items-center gap-1.5">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5 text-amber-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+                            </svg>
+                            WhatsApp
+                        </a>
+                    </div>
+                `;
+                listEl.appendChild(item);
+            });
+
+            document.getElementById('modal-whatsapp').classList.remove('hidden');
+        }
+
+        function handleCopyIndividual(url, giver) {
+            if (isPreviewSandbox()) {
+                showToast('Descarga el HTML y súbelo a internet antes de compartir');
+                return;
+            }
+            copyTextToClipboard(url, `Enlace individual de ${giver} copiado`);
+        }
+
+        function closeWhatsAppModal() {
+            document.getElementById('modal-whatsapp').classList.add('hidden');
+        }
+
+        function copyTextToClipboard(text, successMsg) {
+            const tempInput = document.createElement('input');
+            tempInput.value = text;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            tempInput.setSelectionRange(0, 99999);
+
+            try {
+                document.execCommand('copy');
+                showToast(successMsg || 'Enlace copiado');
+            } catch (err) {
+                showToast('No se pudo copiar automáticamente');
+            }
+            document.body.removeChild(tempInput);
+        }
+
+        function copyShareLink() {
+            if (isPreviewSandbox()) {
+                showToast('Descarga el archivo HTML y súbelo gratis a Netlify Drop o Tiiny.host primero');
+                return;
+            }
+            const groupUrl = `${getCleanBaseUrl()}#sala=${roomId}`;
+            copyTextToClipboard(groupUrl, 'Enlace del grupo copiado para enviar por WhatsApp');
+        }
+
+        let toastTimeout = null;
+        function showToast(msg) {
+            const container = document.getElementById('toast-container');
+            const textEl = document.getElementById('toast-text');
+            textEl.textContent = msg;
+
+            container.classList.remove('opacity-0', '-translate-y-4');
+            container.classList.add('opacity-100', 'translate-y-0');
+
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                container.classList.remove('opacity-100', 'translate-y-0');
+                container.classList.add('opacity-0', '-translate-y-4');
+            }, 3000);
+        }
+
+        function escapeHtml(str) {
+            const div = document.createElement('div');
+            div.textContent = str;
+            return div.innerHTML;
+        }
+
+        function escapeJsAttr(str) {
+            return String(str).replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+        }
+
+        // Exponer funciones al ámbito global para los atributos onclick del HTML
+        Object.assign(window, {
+            downloadHtmlFile,
+            handleCopyIndividual,
+            openWhatsAppModal,
+            closeWhatsAppModal,
+            copyShareLink,
+            openEditModal,
+            closeEditModal,
+            fillRandomNames,
+            saveParticipants,
+            openResetModal,
+            closeResetModal,
+            confirmResetDraw,
+            selectParticipant,
+            goBackToSelect,
+            revealSecretFriend,
+            hideAndFinish,
+            togglePersonalVisibility,
+            exitPersonalMode,
+            copyTextToClipboard
+        });
+
+        // Inicializar al cargar el DOM
+        window.addEventListener('DOMContentLoaded', initApp);
+        window.addEventListener('hashchange', initApp);
+    </script>
+
+    <!-- Notificación Toast Flotante -->
+    <div id="toast-container" class="fixed top-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none transition-all duration-300 opacity-0 -translate-y-4">
+        <div class="bg-forest-900 text-cream-50 px-5 py-3 rounded-2xl shadow-xl border border-gold-500/40 flex items-center gap-2.5 text-sm font-medium">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-gold-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            <span id="toast-text">Enlace copiado</span>
+        </div>
+    </div>
+</body>
+</html>
